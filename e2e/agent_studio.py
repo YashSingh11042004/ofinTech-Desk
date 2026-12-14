@@ -1649,7 +1649,7 @@ def from_something_saved(pg: Page, base: str, out: Path, ws: str) -> None:
     wider = "() => { const m = document.querySelector('.main'); return m.scrollWidth - m.clientWidth; }"
     pg.set_viewport_size({"width": 390, "height": 800})
     pg.wait_for_timeout(200)
-    assert not pg.get_by_role("button", name="Turn into an agent").is_visible()
+    expect(pg.get_by_role("button", name="Turn into an agent")).to_be_hidden()
     on_a_phone = pg.evaluate(wider)
     pg.evaluate("() => document.querySelectorAll('.page-head .to-agent').forEach((b) => b.remove())")
     assert pg.evaluate(wider) == on_a_phone, (on_a_phone, pg.evaluate(wider))
@@ -1657,7 +1657,7 @@ def from_something_saved(pg: Page, base: str, out: Path, ws: str) -> None:
     pg.goto(f"{base}/#/dashboards")
     pg.goto(f"{base}/#/dashboards/{board}")
     pg.wait_for_selector("h1:text-is('Ledger at a glance')")
-    assert pg.get_by_role("button", name="Turn into an agent").is_visible()
+    expect(pg.get_by_role("button", name="Turn into an agent")).to_be_visible()
 
     # -- its page offers to turn it into an agent: a draft, and nothing else ---------------------------------------------
     pg.get_by_role("button", name="Turn into an agent").click()
